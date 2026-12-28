@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+build/
+dist/
+.venv/
+venv/
+
+# Patient data: MIMIC-IV and CODE-15 must never be committed
+/data/
+*.csv
+*.dcm
+*.dat
+*.hea
+*.hdf5
+*.npy
+*.npz
+
+# Model weights and results
+/models/
+*.h5
+*.keras
+*.pt
+*.pth
+outputs/
+
+# SLURM and OS files
+slurm-*.out
+.DS_Store

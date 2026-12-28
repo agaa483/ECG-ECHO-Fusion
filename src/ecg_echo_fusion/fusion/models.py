@@ -1,12 +1,11 @@
 """
-models.py — Feature extractors and FusionModel for ECG + Echo cardiac age prediction.
+Feature extractors and FusionModel for ECG + Echo cardiac age prediction.
 
 ECG feature extractor:  TensorFlow CNN-BiLSTM → GlobalAveragePooling1D → 128-dim
 Echo feature extractor: PyTorch MAE ViT-Large → CLS token → 1024-dim
 Fusion head:            MLP on concatenated 1152-dim features → age prediction
 """
 
-import os
 import numpy as np
 import torch
 import torch.nn as nn
@@ -31,11 +30,21 @@ class ECGFeatureExtractor:
         self.full_model = tf.keras.models.load_model(model_path, compile=False)
 
         # Build a sub-model that outputs at the pooling layer
-        pool_output = self.full_model.get_layer(feature_layer).output
+        pool_output = self._find_pooling_layer(feature_layer).output
         self.feature_model = tf.keras.Model(
             inputs=self.full_model.input,
             outputs=pool_output,
         )
+
+    def _find_pooling_layer(self, name: str):
+        """Find the pooling layer by name, or by type if the checkpoint names it differently."""
+        for layer in self.full_model.layers:
+            if layer.name == name:
+                return layer
+        for layer in self.full_model.layers:
+            if isinstance(layer, tf.keras.layers.GlobalAveragePooling1D):
+                return layer
+        raise ValueError(f"No layer named {name!r} and no GlobalAveragePooling1D layer in the ECG model")
 
     def extract(self, ecg_batch: np.ndarray) -> np.ndarray:
         """

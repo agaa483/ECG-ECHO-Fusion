@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ecg-echo-fusion"
+version = "0.1.0"
+description = "Multimodal fusion of ECG and echocardiogram features to predict cardiac age"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "h5py",
+    "matplotlib",
+    "numpy<2.4",  # newer releases break TensorFlow 2.22
+    "opencv-python",
+    "pandas",
+    "pydicom",
+    "scikit-learn",
+    "scipy",
+    "tensorflow",
+    "torch",
+    "tqdm",
+    "wfdb",
+    "xgboost",
+    "xlsxwriter",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

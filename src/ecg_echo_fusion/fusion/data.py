@@ -1,5 +1,5 @@
 """
-data_loader.py — Load paired ECG + Echo data for fusion pipeline.
+Load paired ECG + Echo data for fusion pipeline.
 
 ECG:  WFDB format → (1000, 12) normalized signals
 Echo: DICOM format → (3, 32, 224, 224) video tensors
@@ -20,11 +20,13 @@ from torch.utils.data import Dataset
 # Path helpers
 # ---------------------------------------------------------------------------
 
-ECG_ROOT = os.path.expanduser(
+# Defaults are the Longleaf locations; override with environment variables.
+ECG_ROOT = os.path.expanduser(os.environ.get(
+    "ECG_ROOT",
     "~/fusion_project/ecg_data/MIMIC IV ECGs/"
-    "mimic-iv-ecg-diagnostic-electrocardiogram-matched-subset-1.0/files"
-)
-ECHO_ROOT = "/proj/faisalflab/projects/mimic-echo-data"
+    "mimic-iv-ecg-diagnostic-electrocardiogram-matched-subset-1.0/files",
+))
+ECHO_ROOT = os.environ.get("ECHO_ROOT", "/proj/faisalflab/projects/mimic-echo-data")
 
 
 def ecg_path(subject_id: int, study_id: int) -> str:

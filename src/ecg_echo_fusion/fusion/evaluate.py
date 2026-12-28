@@ -1,8 +1,8 @@
 """
-evaluate.py — Evaluate the trained fusion model and save predictions to CSV.
+Evaluate the trained fusion model and save predictions to CSV.
 
 Usage:
-    python evaluate.py --data-csv paireddata.csv --fusion-model outputs/best_fusion_model.pt
+    python -m ecg_echo_fusion.fusion.evaluate --data-csv paireddata.csv --fusion-model outputs/best_fusion_model.pt
 """
 
 import os
@@ -16,9 +16,9 @@ from torch.utils.data import DataLoader
 from sklearn.model_selection import GroupShuffleSplit
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
-from data_loader import PrecomputedFeatureDataset
-from models import FusionModel
-from train import extract_and_cache_features
+from .data import PrecomputedFeatureDataset
+from .features import extract_and_cache_features
+from .models import FusionModel
 
 logging.basicConfig(
     level=logging.INFO,
