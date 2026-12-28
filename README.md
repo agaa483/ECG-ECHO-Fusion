@@ -5,7 +5,7 @@ A deep learning pipeline that fuses ECG and echocardiogram data to predict cardi
 ## Overview
 
 This project combines two pretrained models:
-- **ECG Model**: CNN-BiLSTM trained on CODE-15 dataset (92% accuracy) → 128-dimensional embeddings
+- **ECG Model**: CNN-BiLSTM trained on CODE-15 dataset (6.9 years MAE) → 128-dimensional embeddings
 - **Echo Model**: EchoFM Vision Transformer trained on 290K echo clips (94% accuracy) → 1024-dimensional embeddings
 
 The fusion pipeline concatenates these embeddings (1,152 dimensions) and trains a lightweight fusion head to predict cardiac age.
